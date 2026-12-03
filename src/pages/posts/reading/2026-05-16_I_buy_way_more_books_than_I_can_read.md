@@ -24,6 +24,7 @@ I need to keep myself from buying more books for a while...seriously.
 ![a stack of books I need to read](../images/2026-05-16_books_I_need_to_read.JPG)
 
 ## Related
+- [Why do I read books?](/posts/reading/2026-12-05_why_I_read/)
 
 As of September 2026, I buy less books now:
 - [I buy less books lately](/posts/reading/2026-09-19_I_buy_less_books/)

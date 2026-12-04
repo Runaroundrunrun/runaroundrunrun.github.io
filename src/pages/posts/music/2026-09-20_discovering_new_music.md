@@ -2,10 +2,11 @@
 layout: ../../../layouts/MarkdownPostLayout.astro
 title: How I discover new music
 published: 2026-09-20
-modified: 2026-11-06
+modified: 2026-12-04
 lang: 'en'
 category: music
 ---
+*[日本語で読む](/ja/posts/music/2026-12-05_discovering_new_music/)*
 
 I love listening to music.  
 These days I usually listen to Folk, Indie Pop and J-Pop.  

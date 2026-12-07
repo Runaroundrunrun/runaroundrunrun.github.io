@@ -185,6 +185,17 @@ li:has(.icon-new-tab) {
     vertical-align: middle;
     margin-right: 0.5em;  
 }
+.icon-bookmark::before {
+    content: "";
+    display: inline-block;
+    background-image: url('/images/bookmark_50px.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    margin-right: 0.5em;  
+}
 
 time {
     white-space: nowrap;

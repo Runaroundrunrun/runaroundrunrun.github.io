@@ -14,7 +14,7 @@
             <guid isPermaLink="true">
                 http://runaroundrunrun.github.io/posts/music/2026-12-10_my_christmas_mix/
             </guid>
-            <pubDate>Thy, 10 Dec 2026 00:00:00 GMT</pubDate>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
             <content:encoded>
                 <![CDATA[
 <p><em><a href="/ja/posts/music/2026-12-10_my_christmas_mix/">日本語で読む</a></em></p>
@@ -1160,42 +1160,6 @@ People visit the websites less than before (probably because of <em>Ehm,</em> th
                             think on paper, for goodness' sake</a>
                     </li>
                 </ul>
-            </content:encoded>
-        </item>
-        <item>
-            <title>How I discover new music</title>
-            <link>
-                http://runaroundrunrun.github.io/posts/music/2026-09-20_discovering_new_music/
-            </link>
-            <guid isPermaLink="true">
-                http://runaroundrunrun.github.io/posts/music/2026-09-20_discovering_new_music/
-            </guid>
-            <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
-            <content:encoded>
-                <p>I love listening to music.<br /> These days I usually listen to Folk, Indie Pop
-                    and J-Pop.</p>
-                <p>When I want to explore new songs, I often check the "Release Radar" playlist made
-                    by Spotify, but sometimes I get bored of recommended songs and I feel that I
-                    should explore unfamiliar genres as well.</p>
-                <p>So instead, sometimes I read album reviews[^1] or ask my friends for some
-                    recommendations.</p>
-                <p>I also check:</p>
-                <ul>
-                    <li>&lt;a class="icon-new-tab" target="_blank"
-                        href="https://www.last.fm/"&gt;Last.fm&lt;/a&gt; 's recommendations</li>
-                </ul>
-                <p>and</p>
-                <ul>
-                    <li>&lt;a class="icon-new-tab" target="_blank"
-                        href="https://austinkleon.substack.com/t/mixtapes"&gt;Austin Kleon's
-                        mixtapes&lt;/a&gt;</li>
-                </ul>
-                <p>when I want to explore songs from the past.</p>
-                <hr />
-                <p>[^1]: Reading album review on websites like &lt;a class="icon-new-tab"
-                    target="_blank" href="https://www.rollingstone.co.uk/"&gt;Rolling Stone
-                    UK&lt;/a&gt; helps me discover new albums that I can't find by just listening to
-                    the music picked by algorithm.</p>
             </content:encoded>
         </item>
     </channel>

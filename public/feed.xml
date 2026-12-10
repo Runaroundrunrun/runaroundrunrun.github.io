@@ -7,6 +7,41 @@
         <link>http://runaroundrunrun.github.io/posts/</link>
         <language>en-us</language>
         <item>
+            <title>Playlist: My Christmas Mix (2026)</title>
+            <link>
+                http://runaroundrunrun.github.io/posts/music/2026-12-10_my_christmas_mix/
+            </link>
+            <guid isPermaLink="true">
+                http://runaroundrunrun.github.io/posts/music/2026-12-10_my_christmas_mix/
+            </guid>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+            <content:encoded>
+                <![CDATA[
+<p><em><a href="/ja/posts/music/2026-12-10_my_christmas_mix/">日本語で読む</a></em></p>
+<p>I thought it might be a good idea to record what I play for Christmas this year!</p>
+<p>Here’s my playlist:</p>
+<ol>
+<li>Make It Home - Matilda Mann</li>
+<li>相思想愛 - DXTEEN</li>
+<li>Killing The Mood - Holly Humberstone</li>
+<li>Don’t Dream It’s Over - Crowded House</li>
+<li>Christmas (Baby Please Come Home) - Gaspard Royant</li>
+<li>Merry &amp; Happy - TWICE</li>
+<li>Magic for two (feat. Charlie Burg) - Candice</li>
+<li>結び - Ayumu Imazu</li>
+<li>Present - INI</li>
+<li>Six heures d’avion nous séparent - MIKA, Pierre Lapointe</li>
+<li>This Christmas - Lawrence</li>
+<li>Just The Way You Are - James Smith</li>
+<li>僕らの季節 - JO1</li>
+<li>come out and play - Billie Eilish</li>
+<li>Heart Shaker - TWICE</li>
+</ol>
+<p>The playlist is available on <a href="https://www.last.fm/user/runaroundrun/playlists/14640564">Last.fm</a> and <a href="https://open.spotify.com/playlist/0xwjyUw3VccaLo0BwcXztx?si=jp4oxAX8RSWZvpvyZ2cuQQ">Spotify</a></p>
+                ]]>
+            </content:encoded>
+        </item>
+        <item>
             <title>Why do I read books?</title>
             <link>
                 http://runaroundrunrun.github.io/posts/reading/2026-12-05_why_I_read/
@@ -1125,42 +1160,6 @@ People visit the websites less than before (probably because of <em>Ehm,</em> th
                             think on paper, for goodness' sake</a>
                     </li>
                 </ul>
-            </content:encoded>
-        </item>
-        <item>
-            <title>How I discover new music</title>
-            <link>
-                http://runaroundrunrun.github.io/posts/music/2026-09-20_discovering_new_music/
-            </link>
-            <guid isPermaLink="true">
-                http://runaroundrunrun.github.io/posts/music/2026-09-20_discovering_new_music/
-            </guid>
-            <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
-            <content:encoded>
-                <p>I love listening to music.<br /> These days I usually listen to Folk, Indie Pop
-                    and J-Pop.</p>
-                <p>When I want to explore new songs, I often check the "Release Radar" playlist made
-                    by Spotify, but sometimes I get bored of recommended songs and I feel that I
-                    should explore unfamiliar genres as well.</p>
-                <p>So instead, sometimes I read album reviews[^1] or ask my friends for some
-                    recommendations.</p>
-                <p>I also check:</p>
-                <ul>
-                    <li>&lt;a class="icon-new-tab" target="_blank"
-                        href="https://www.last.fm/"&gt;Last.fm&lt;/a&gt; 's recommendations</li>
-                </ul>
-                <p>and</p>
-                <ul>
-                    <li>&lt;a class="icon-new-tab" target="_blank"
-                        href="https://austinkleon.substack.com/t/mixtapes"&gt;Austin Kleon's
-                        mixtapes&lt;/a&gt;</li>
-                </ul>
-                <p>when I want to explore songs from the past.</p>
-                <hr />
-                <p>[^1]: Reading album review on websites like &lt;a class="icon-new-tab"
-                    target="_blank" href="https://www.rollingstone.co.uk/"&gt;Rolling Stone
-                    UK&lt;/a&gt; helps me discover new albums that I can't find by just listening to
-                    the music picked by algorithm.</p>
             </content:encoded>
         </item>
     </channel>

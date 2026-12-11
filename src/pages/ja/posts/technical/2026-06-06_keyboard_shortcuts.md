@@ -2,7 +2,7 @@
 layout: ../../../../layouts/ja/MarkdownPostLayoutJa.astro
 title: 使っているショートカットキー
 published: 2026-06-06
-modified: 
+modified: 2026-12-11
 lang: 'ja'
 category: technical
 ---
@@ -54,7 +54,7 @@ category: technical
 - `Ctrl` + <code>`</code>: ターミナルを開く
 - `Ctrl` + `K`の後に`Ctrl` + `F`: コードの整形
 - `Ctrl` + `\`: ビューの分割
-- `Ctrl` + `Shift` + `P`: コマンドパレっとを開く
+- `Ctrl` + `Shift` + `P`: コマンドパレットを開く
 
 ----------
 

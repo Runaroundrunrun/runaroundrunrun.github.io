@@ -2,7 +2,7 @@
 layout: ../../../../../layouts/ja/MarkdownPostLayoutJa.astro
 title: メディア記録（2026年11月）
 published: 2026-12-01 
-modified:
+modified: 2026-12-13
 lang: 'ja'
 category: lifelog
 ---
@@ -95,9 +95,10 @@ category: lifelog
 - 『南田南弁護士は天才肌』
 - 『メリーベリーラブ』
 - 『修学旅行で仲良くないグループに入りました2』
-- 『青と碧』
+- [『青と碧』](/ja/posts/tv-series/2026-12-13_ao_to_midori/)
 
 ## 関連
 - [2026年11月に読んだ記事](/ja/posts/bookmarks/2026-12-01_november_bookmarks/)
 - [感想メモ『アーモンド』](/ja/posts/reading/2026-11-17_almond/)
 - [感想メモ『ザ・ロード』](/ja/posts/reading/2026-11-25_the_road/)
+- [バブみ溢れるドラマ『青と碧』](/ja/posts/tv-series/2026-12-13_ao_to_midori/)

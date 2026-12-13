@@ -2,7 +2,7 @@
 layout: ../../../../layouts/ja/MarkdownPostLayoutJa.astro
 title: GitHub上でブランチをマージする (Pull request)
 published: 2026-12-11
-modified: 
+modified: 2026-12-13
 lang: 'ja'
 category: technical 
 ---
@@ -23,3 +23,6 @@ category: technical
 
 これでマージができる！
 
+## Links
+- <a class="icon-new-tab" target="_blank" href="https://docs.github.com/ja/pull-requests/how-tos/create-pull-requests/creating-a-pull-request">pull request の作成 - GitHubドキュメント</a> (最終閲覧日: 2026-12-13)
+- <a class="icon-new-tab" target="_blank" href="https://docs.github.com/ja/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request">pull request のマージ - GitHubドキュメント</a> (最終閲覧日: 2026-12-13)

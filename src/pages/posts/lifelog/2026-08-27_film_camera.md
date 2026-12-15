@@ -2,7 +2,7 @@
 layout: ../../../layouts/MarkdownPostLayout.astro
 title: "My Favorite Belonging: KODAK Film Camera M38"
 published: 2026-08-27
-modified: 2026-11-06
+modified: 2026-12-15
 lang: 'en'
 category: lifelog
 ---
@@ -28,7 +28,7 @@ The first film camera I got was FUJIFILM's single use camera UtsuRundesu (写ル
 I was fine with buying it every time I wanted to use a film camera, but I started to want one that I can use repeatedly.  
 I don't remember why I ended up getting KODAK M38 though.
 
-It costs much more than taking photos on the phone, and I sometimes fail taking them, but it feels nice to look back on photos I took with this camera.
+It costs much more than taking photos on the phone (because you know, I need to have them developed) and [I often fail taking them](/posts/photos/2026-09-18_my_failed_photos/), but it feels nice to look back on the photos I took with this camera.
 
 It's one of the best things I've got.
 

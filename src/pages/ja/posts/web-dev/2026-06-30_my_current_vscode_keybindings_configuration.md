@@ -1,8 +1,8 @@
 ---
 layout: ../../../../layouts/ja/MarkdownPostLayoutJa.astro
-title: 今のVSCodeのkeybindings設定
+title: VSCodeのkeybindings設定 (Windows用)
 published: 2026-06-30
-modified: 
+modified: 2026-12-16
 lang: 'ja'
 category: web-dev
 ---
@@ -10,7 +10,7 @@ category: web-dev
 
 コーディングするときや、Markdownファイルを編集するのにVSCodeを使い続けている。  
 
-今のkeybindings.jsonの設定内容はこんなかんじ:
+今のkeybindings.jsonの設定内容(Windows用)はこんなかんじ:
 
 ```json
 [

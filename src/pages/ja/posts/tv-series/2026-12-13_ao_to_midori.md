@@ -2,7 +2,7 @@
 layout: ../../../../layouts/ja/MarkdownPostLayoutJa.astro
 title: バブみ溢れるドラマ『青と碧』
 published: 2026-12-13
-modified:
+modified: 2026-12-16
 lang: 'ja'
 category: tv-series
 ---
@@ -41,6 +41,8 @@ category: tv-series
 
 とにかくバブみを思う存分発揮しているドラマです。
 
+## リンク
+- <a class="icon-new-tab" target="_blank" href="https://www.drama-aotomidori.com/">ドラマ「青と碧」</a> (最終閲覧日: 2026-12-15)
 
 ## 関連
 - [アドリブに笑いころげてます『陽キャ集団にいる芹沢は、俺の前だと様子がおかしい』](/ja/posts/tv-series/2026-09-30_popular_serizawa_acts_weird/)

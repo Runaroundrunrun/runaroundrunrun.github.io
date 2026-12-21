@@ -2,7 +2,7 @@
 layout: ../../../layouts/MarkdownPostLayout.astro
 title: 'Playlist: My Christmas Mix (2026)'
 published: 2026-12-10
-modified: 2026-12-11
+modified: 2026-12-21
 lang: 'en'
 category: music 
 ---
@@ -27,5 +27,7 @@ Here's my playlist:
 13. 僕らの季節 - JO1
 14. come out and play - Billie Eilish
 15. Heart Shaker - TWICE
+16. Goodbye England (Covered In Snow) - Laura Marling
+17. There Will Never Be Another You - Matilda Mann
 
 The playlist is available on <a class="icon-new-tab" target="_blank" href="https://www.last.fm/user/runaroundrun/playlists/14640564">Last.fm</a>, <a  class="icon-new-tab" target="_blank" href="https://music.youtube.com/playlist?list=PLcbbjPIqMccw&si=UXbexSDK8tKegyKS&drli=1">YouTube Music</a> and <a class="icon-new-tab" target="_blank" href="https://open.spotify.com/playlist/0xwjyUw3VccaLo0BwcXztx?si=jp4oxAX8RSWZvpvyZ2cuQQ">Spotify</a>

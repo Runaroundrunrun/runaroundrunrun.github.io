@@ -5,6 +5,165 @@
         <link>http://runaroundrunrun.github.io/ja/posts</link>
         <language>ja</language>
         <item>
+            <title>古いPCのOSをWindowsからUbuntu(Linux)に変えた話</title>
+            <link>
+                http://runaroundrunrun.github.io/ja/posts/technical/2026-12-22_linux_installation/
+            </link>
+            <guid isPermaLink="true">
+                http://runaroundrunrun.github.io/ja/posts/technical/2026-12-22_linux_installation/
+            </guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <content:encoded>
+                <![CDATA[ 
+<p>もう使っていないPC(TOSHIBA dynabook PORTEGE R930シリーズのもの)を譲ってもらった。</p>
+<p>発売されてから少なくとも、13年は経っていそう（2026年現在）。<br>
+歴史あるぅ。</p>
+<p>このPCが最後に使われたときは、 Windows 10が入っていたみたいなのだけど、<br>
+最新のWindowsにアップデートすることは無理らしいと知り、いっちょLinuxにしてみるか？と思ってやってみた。<br>
+（ちょうど1年前あたり？Windowsを入れていた古いPCのOSを、Linuxにして使い続けている、という記事を読んだ記憶があり…）</p>
+<p>今回はUbuntuを入れることに。<br>
+他にも選択肢はいくつかあるのだろうけれど、</p>
+<ul>
+<li>UIが使いやすそうだったこと</li>
+<li>Web上で実際にUbuntuを入れてみたよー、使っているよー、っていう例が多そうだったこと</li>
+</ul>
+<p>が決め手になった。</p>
+<p>UbuntuのLTSの最新版はインストール時<code>26.04</code>だったのだけど、紆余曲折あって（後述）まだサポート期間中だった<code>24.04</code>を入れた。</p>
+<p>Ubuntuのインストールは、<a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/">公式ドキュメント</a> に記載されている手順を参考にやってみた。</p>
+<h2 id="usbメモリの準備">USBメモリの準備</h2>
+<p>USBメモリからUbuntuをインストールするためには、まずはUSBメモリの準備が必要。</p>
+<p>USBメモリは別のPC (Windows) で準備したのだけど、その時の手順がこちら。</p>
+<ol>
+<li>Ubuntu 24.04 のISOイメージファイルなるものをダウンロードする。<br>
+サイズが大きいのでまあ時間がかかる…</li>
+<li>1.でダウンロードしたISOファイルをUSBメモリに書き込むため、<a href="https://rufus.ie/ja/">Rufus</a> というソフトウェアをダウンロード。</li>
+<li>2.でダウンロードしたファイルを実行。</li>
+<li>Rufusのウィンドウが出てくるので、「ブートの種類」に、1.でダウンロードしたISOイメージファイルを選択。<br>
+また「パーティション構成」「ターゲットシステム」には以下を指定する。</li>
+</ol>
+<ul>
+<li>パーティション構成: GPT</li>
+<li>ターゲットシステム: UEFI (CSM無効)</li>
+</ul>
+<ol start="5">
+<li>「スタート」を押し、ステータスバーに「準備完了」と表示されたらウィンドウを閉じ、USBメモリを抜く。</li>
+</ol>
+<h2 id="usbメモリから-ubuntu-2404-をインストール">USBメモリから Ubuntu 24.04 をインストール</h2>
+<p>いよいよ PCに Ubuntuを入れる!<br>
+以下は、「最終的にはこうしたらできたよ」という手順であって、実際には試行錯誤を繰り返していて…</p>
+<ol>
+<li>Ubuntuを入れたいPCのBIOSメニューを開く。</li>
+<li>Boot Orderを変更し、1番目を USB Memory Stick にする。</li>
+<li>USB Legacy Emulationを<code>Enabled</code>に変更する。<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></li>
+<li>BIOSメニューを閉じる。（USBメモリから起動される。）このときメーカーロゴと一緒にUbuntuのロゴが出てくるようになり、ちょっと進歩した気がして嬉しくなる。(そか)</li>
+<li>あとは <a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/">公式ドキュメント</a> に書いてある手順と同じように進めた。</li>
+</ol>
+<p>こうして無事（？）Ubuntu をインストールすることができたのでした。</p>
+<p>最終的にこのPCにUbuntuをインストールするために必要な手順はこんな感じだったけど、<br>
+ここにたどり着けるまでだいぶ、AIと二人三脚（？）で試行錯誤を繰り返した。</p>
+<details>
+<summary>試行錯誤の過程を知りたければどうぞ...</summary>
+<ol>
+<li>USBからUbuntuをインストールできるように、Rufusをダウンロード。</li>
+<li>Ubuntu 26.04をダウンロード。めっちゃ時間がかかる。</li>
+<li>1.のRufusを使い、2.でダウンロードしたISOファイルをUSBに書き込んでみる。
+このときパーティション構成とターゲットシステムには以下を指定。<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup></li>
+</ol>
+<ul>
+<li>パーティション構成: MBR</li>
+<li>ターゲットシステム: BIOS or UEFI</li>
+</ul>
+<ol start="4">
+<li>3.で書き込んだUSBをUbuntuをインストールしたいPCの方に挿して、USB Boot を試みる。が…
+“insert disk …” というメッセージが出る。</li>
+<li>USBへの書き込みを再度トライしてみる。今度は以下の組み合わせで。</li>
+</ol>
+<ul>
+<li>パーティション構成: GPT</li>
+<li>ターゲットシステム: UEFI(non CSM)</li>
+</ul>
+<ol start="6">
+<li>5.をやったUSBでUSB Boot をリトライ。やっぱり“insert disk…“というメッセージが出て、起動できない。</li>
+<li>ここでAI — Leo AI — に助けを求める。
+<ul>
+<li>「Secure Bootを無効にしてみて」と言われて確認する。
+<ul>
+<li>→ すでに無効になっている。</li>
+</ul>
+</li>
+<li>「PCのBIOSがバージョン6.90未満だとうまくいかないケースがあるから、確認して必要に応じて最新化してみて」と言われる。
+<ul>
+<li>→ 対象のPCはバージョンが6.8Hであるのを確認するが、「本当にそこまでやらんといかんの？」と思い、最終手段としてとっておくことに。</li>
+</ul>
+</li>
+<li>「CSM Bootにして一度起動し、UEFI Bootで起動しなおすとうまくいくケースある」と言われる。
+<ul>
+<li>→ やってみるが、うまくいかない。</li>
+</ul>
+</li>
+<li>「USBスティックとの相性が悪いかも。別のUSBスティックで試して」と言われる。<br>
+8GB以上空きのある、使っていないUSBスティックなんぞないのだが。</li>
+</ul>
+</li>
+<li>こんなやりとりを続けている中で、「USB Legacy Emulation」を「Enabled」にしてみて、と言われる。
+<ul>
+<li>→ USB Legacy Emulationが何たるかをよく把握しないまま、調べるのも面倒になってきていたのもあり、言われるままに「Enabled」に変更する。<br>
+そうするとUSB Boot時、メーカーロゴを一緒に Ubuntuのマークも出てくるようになった！</li>
+</ul>
+</li>
+<li>Ubuntuのロゴが出てくるようになったはいいものの、ローディング中のまま5分異常が経過。AIに聞くと「時間がかかりすぎ。Boot ModeをCSM bootに変更してやってみろ」と言われる。
+<ul>
+<li>→ 「それは違う気がする…」と感じつつも、CSM Bootにすると今度はGRUB画面まで進み、「Try or Install Ubuntu」が選べるように。</li>
+</ul>
+</li>
+<li>「Try or Install Ubuntu」を選ぶと、今度は紫の背景に白い文字で「Ubunto 26.04」と表示され、その下に点が4つ並んでローディングした状態から進まなくなる。<br>
+これもAIさんから「時間かかりすぎ」と言われ、CSM ModeからUEFIモードに戻して起動してみろ、といわれ2回くらい試すがやはり状況は変わらず。</li>
+<li>ここでGeminiさんにバトンタッチ。起こっていることと試したことをざっと列挙して助けを求める。すると、以下を提案される。</li>
+</ol>
+<ul>
+<li>Safe graphics でUbuntuを起動</li>
+<li>Ubuntuのバージョンを24.04にしてトライする</li>
+</ul>
+<ol start="12">
+<li>残念ながら、safe graphicsでUbuntuを起動しても状況は同じ。</li>
+<li>Ubuntuのバージョンを24.04にしてUSBスティックを書き込み直し、USB Bootで起動すると…無事!インストール画面まで進むことができたのでした！<br>
+このときRufusを使ってUbuntu 24.04をUSBスティックに書き込んだときの構成は、</li>
+</ol>
+<ul>
+<li>パーティション構成: GPT</li>
+<li>ターゲットシステム: UEFI (non CSM)<br>
+そしてDynabook側は、</li>
+<li>Boot Mode: UEFI(Default)</li>
+<li>USB Legacy Emulation: Enabled<br>
+であった。</li>
+</ul>
+</details>
+<p>いやー、長かった…</p>
+<p>今回ばっかりはAIがなかったら余裕で2～3週間かかっていたんじゃなかろうか。</p>
+<h2 id="リンク">リンク</h2>
+<ul>
+<li>Ubuntu Desktop documentation
+<ul>
+<li><a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/">Install Ubuntu Desktop </a> (最終閲覧日: 2026-12-22)</li>
+<li><a href="https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#on-windows">Create a bootable USB stick</a> (最終閲覧日: 2026-12-22)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>これに関してはUbuntu 26.04を入れようとしていた時にうまくローディング画面から進まず、AIに相談して提案された設定を適用してそのままにしていたもの。なのでこの設定変更はいらなかった説あり。いつか調べる…つもり。 <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>このPCは最初出荷時に入っていたのはおそらくWindows 7 と思われるくらいなので、モダンではないのだろうと思ってこの組み合わせを選んだのだけど… <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>
+                ]]> 
+            </content:encoded>
+        </item>
+        <item>
             <title>Hi!JO1 好き回リスト</title>
             <link>
                 http://runaroundrunrun.github.io/ja/posts/lifelog/2026-12-19_hi_jo1/
@@ -1262,42 +1421,6 @@
                         <a href="/ja/posts/lifelog/2026-09-11_film_camera/">お気に入り: フィルムカメラ Kodak M38</a>
                     </li>
                 </ul>
-            </content:encoded>
-        </item>
-        <item>
-            <title>超個人的、『デイヴ・ザ・ダイバー』で見かけたら油断してはいけない生き物リスト</title>
-            <link>
-                http://runaroundrunrun.github.io/posts/gaming/2026-10-22_dangerous_creatures_in_dave_the_diver/
-            </link>
-            <guid isPermaLink="true">
-                http://runaroundrunrun.github.io/posts/gaming/2026-10-22_dangerous_creatures_in_dave_the_diver/
-            </guid>
-            <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
-            <content:encoded>
-                <![CDATA[ 
-                    <p><a href="/ja/posts/gaming/2026-10-17_dave_the_diver/">『デイヴ・ザ・ダイバー』</a> で海に潜る時、個人的に警戒する生き物をリストアップしてみた。<br />
-                        どこかしら尖ってたりする生き物からダメージ受けがち。</p>
-                    <ul>
-                        <li>イッカク</li>
-                        <li>オナガザメ<br />
-                            何回こいつらに瀕死状態にさせられたことか…</li>
-                        <li>ジャンプするカニ（オオイワガニ）<br />
-                            作画がまたね、ダメージを受けたことが癪に障る見た目をしているのよね…</li>
-                        <li>カジキ</li>
-                        <li>シロシュモクザメ<br />
-                            だいたいバショウカジキとセットでいるときに死にかける。</li>
-                        <li>ダンクルオステウス<br />
-                            進行方向をよく見極めないといけない。みんなそうなんだけど。</li>
-                        <li>フクロウナギ<br />
-                            死にはしないけど。よく食べられて格闘してる。</li>
-                        <li>メガログラプトゥス<br />
-                            サソリみたいじゃない？</li>
-                    </ul>
-                    <h2 id="related">Related</h2>
-                    <ul>
-                        <li><a href="/ja/posts/gaming/2026-10-17_dave_the_diver/">今年の夏は『デイヴ・ザ・ダイバー』をエンジョイしてました</a></li>
-                    </ul>
-                ]]>
             </content:encoded>
         </item>
     </channel>

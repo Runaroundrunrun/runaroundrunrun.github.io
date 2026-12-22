@@ -2,7 +2,7 @@
 layout: ../../../layouts/MarkdownPostLayout.astro
 title: I want to stop checking social media's feeds right after I wake up
 published: 2026-11-15
-modified: 2026-11-21
+modified: 2026-12-22
 lang: 'en'
 category: personal
 ---
@@ -11,7 +11,7 @@ Lately I check social media's feeds (especially YouTube and Instagram) first thi
 I open the apps just to see if there's anything that will make me feel good. Oftentimes, the contents I consume are not even from the accounts I follow.  
 Yikes.
 
-I consider my morning hours kind of sacred, but checking the feeds feels like destroying (or polluting) that time.
+I consider my morning hours kind of sacred time, but checking the feeds feels like destroying (or polluting) it.
 
 Also, it sucks that my attention is heavily affected by algorithms. I never wanted to be someone who spends a lot of time in front of the screen.
 

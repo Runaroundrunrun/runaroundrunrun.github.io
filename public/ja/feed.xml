@@ -5,6 +5,94 @@
         <link>http://runaroundrunrun.github.io/ja/posts</link>
         <language>ja</language>
         <item>
+            <title>Ubuntuインストール後、OSが認識されなくなったときにやったこと</title>
+            <link>
+                http://runaroundrunrun.github.io/ja/posts/technical/2026-12-25_linux_boot_repair/
+            </link>
+            <guid isPermaLink="true">
+                http://runaroundrunrun.github.io/ja/posts/technical/2026-12-25_linux_boot_repair/
+            </guid>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+            <content:encoded>
+                <![CDATA[ 
+<p><a href="/ja/posts/technical/2026-12-22_linux_installation/">もらったPCにUbuntuをインストールした</a>あと、数日間は問題なく動かせていた様子だったのに、ある日突然、Ubuntuが認識されなくなってしまった。</p>
+<p>そのときにAIさんに聞いてみたものの、「故障ですね」っていう結論を出され「インストール頑張ったのが水の泡じゃんか！」と思い数週間放置していた…</p>
+<p>でも先日復活させることができたので、やったことをここに整理しておく。</p>
+<h2 id="事象">事象</h2>
+<p>PCの電源を入れ、起動しようとすると以下のメッセージが表示される。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Insert system disk in device.</span></span>
+<span class="line"><span>Press any key when ready...</span></span></code></pre>
+<h2 id="やったこと">やったこと</h2>
+<p><code>boot-repair</code>を実行したら解決した。<br />
+Ubuntuをインストールして数日で故障ってタイミング近すぎない？どうにか復活できるのでは？と思ってリトライしてよかった…</p>
+<p>改めてAIさんに渡す情報を調節していくと以下のように提案され、この提案通りに進めていったらうまく起動できるようになった! 嬉しかった…!（そっか）</p>
+<ol>
+<li>電源ボタンを押して電源を切ってから、起動しなおす</li>
+<li>画面にPCメーカーのロゴが出てきたところでBIOSメニューを開く。<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></li>
+<li>Boot Orderを確認。以下の通りになっていた。
+<ul>
+<li>1番目: HDD/SSD</li>
+<li>2番目: USB Memory</li>
+<li>（以降略）</li>
+</ul>
+</li>
+<li>Boot Mode を <code>Legacy (CSM)</code>にしてみる。</li>
+<li>BIOSメニューを出る。以下のメッセージが表示されるように。</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>PXE-E61: Media test failure, check cable </span></span>
+<span class="line"><span>PXE-M0F: Exiting Intel Boot Agent </span></span></code></pre>
+<ol start="6">
+<li>1.の操作をして再起動後BIOSメニューに再度入り、Boot Modeを元（ <code>UEFI</code> ）に戻す。</li>
+<li>1.の操作をして再起動後Bootメニューに入り<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup>、表示内容を確認。</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>HDD/SSD: Hitachi (型番らしきもの)</span></span>
+<span class="line"><span>LAN1: IPv6</span></span>
+<span class="line"><span>LAN2: IPv4</span></span></code></pre>
+<ol start="8">
+<li>BIOSメニューで、Boot Orderの1番目が <code>USB Memory</code>になるように変更しておく。</li>
+<li>インストールしてあるUbuntuのイメージを入れたUSBを作り、問題の起きているPCに挿して起動する。</li>
+<li>（心の声）「Ubuntu をインストールしたときに設定したアカウントでサインインできるようになってるぞ…？」とりあえずサインイン。</li>
+<li>ターミナルを開き、以下のコマンドを入力する。</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> apt</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> boot-repair</span></span></code></pre>
+<p>すると、以下のメッセージが出る。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>unable to locate package boot-repair </span></span></code></pre>
+<ol start="12">
+<li>以下のコマンドをそれぞれ実行して、 <code>boot-repair</code> パッケージをインストールする。</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> add-apt-repository</span><span style="color:#9ECBFF"> ppa:yannubuntu/boot-repair</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> apt</span><span style="color:#9ECBFF"> update</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> apt</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> boot-repair</span></span>
+<span class="line"><span style="color:#B392F0">boot-repair</span></span></code></pre>
+<ol start="13">
+<li><code>Recommended repair</code>的なものを選択して実行する。</li>
+<li>USBメモリを外して再起動。</li>
+</ol>
+<p>これで起動できるようになった！</p>
+<h2 id="リンク">リンク</h2>
+<p><code>boot-repair</code>が何か分からなかったときに読んだ記事。</p>
+<ul>
+<li>佐川 直弘, <a href="https://www.digibeatrix.com/ubuntu/troubleshooting/fix-grub-boot-repair-ubuntu/ ">Ubuntuが起動しない時のBoot Repair修復方法【GRUB対応】 </a> Harnessing the Power of Open Source with Ubuntu  (最終閲覧日: 2026-12-24)</li>
+</ul>
+<h2 id="関連">関連</h2>
+<ul>
+<li><a href="/ja/posts/technical/2026-12-22_linux_installation/">古いPCのOSをWindowsからUbuntu(Linux)に変えた話</a></li>
+</ul>
+<hr>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>使っているPCでは<code>F2</code>キーを連打して入った。 <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>今度は<code>F12</code>キーを連打。 <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>
+                ]]> 
+            </content:encoded>
+        </item>
+        <item>
             <title>古いPCのOSをWindowsからUbuntu(Linux)に変えた話</title>
             <link>
                 http://runaroundrunrun.github.io/ja/posts/technical/2026-12-22_linux_installation/
@@ -1360,67 +1448,6 @@
                     <p><img src="/_image?href=%2F%40fs%2FC%3A%2FUsers%2Fruna6%2FDocuments%2F01_website%2F03_public%2Frunaroundrunrun%2Fsrc%2Fpages%2Fja%2Fposts%2Fimages%2F2026-10-25_hot_chocolate.png%3ForigWidth%3D200%26origHeight%3D254%26origFormat%3Dpng&amp;w=200&amp;h=254&amp;f=webp"
                             alt="hot chocolate in a cup" loading="lazy" decoding="async" width="200" height="254"></p> 
                 ]]>
-            </content:encoded>
-        </item>
-        <item>
-            <title>撮るのに失敗した写真たち</title>
-            <link>
-                http://runaroundrunrun.github.io/posts/photos/2026-10-23_my_failed_photos/
-            </link>
-            <guid isPermaLink="true">
-                http://runaroundrunrun.github.io/posts/photos/2026-10-23_my_failed_photos/
-            </guid>
-            <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
-            <content:encoded>
-                <p>Read the English version <a href="/posts/photos/2026-09-18_my_failed_photos/">
-                    here</a>.</p>
-                <p><a href="/ja/posts/lifelog/2026-09-11_film_camera/">KODAK M38</a>
-                    で撮った、お気に入りの写真はこれまでに何回か投稿している。</p>
-                <ul>
-                    <li>
-                        <a href="/ja/posts/photos/2026-08-24_izumo/">Photos: 出雲, 2025年3月</a>
-                    </li>
-                    <li>
-                        <a href="/ja/posts/photos/2026-09-20_kurashiki/">Photos: 倉敷, 2026年3月</a>
-                    </li>
-                    <li>
-                        <a href="/posts/photos/2026-09-14_joshin-ji/">九品仏浄真寺</a>
-                    </li>
-                </ul>
-                <p>でも正直なところ、失敗した写真もまあまあありまして... ここで成仏してもらうのもアリかなと。</p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_1.JPG" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_2.JPG" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_3.jpg" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_4.jpg" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_5.jpg" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_6.jpg" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_7.JPG" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_8.jpg" alt="alt" />
-                </p>
-                <p>
-                    <img src="../../../posts/images/2026-09-18_failed_photo_9.jpg" alt="alt" />
-                </p>
-                <h2>関連</h2>
-                <ul>
-                    <li>
-                        <a href="/ja/posts/lifelog/2026-09-11_film_camera/">お気に入り: フィルムカメラ Kodak M38</a>
-                    </li>
-                </ul>
             </content:encoded>
         </item>
     </channel>

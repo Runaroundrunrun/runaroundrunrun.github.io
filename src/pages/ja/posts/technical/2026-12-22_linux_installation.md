@@ -2,7 +2,7 @@
 layout: ../../../../layouts/ja/MarkdownPostLayoutJa.astro
 title: 古いPCのOSをWindowsからUbuntu(Linux)に変えた話
 published: 2026-12-22
-modified:
+modified: 2026-12-25
 lang: 'ja'
 category: technical
 ---
@@ -111,6 +111,9 @@ USBメモリは別のPC (Windows) で準備したのだけど、その時の手�
 - Ubuntu Desktop documentation
    - <a class="icon-new-tab" target="_blank" href="https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/">Install Ubuntu Desktop </a> (最終閲覧日: 2026-12-22)
    - <a class="icon-new-tab" target="_blank" href="https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#on-windows">Create a bootable USB stick</a> (最終閲覧日: 2026-12-22)
+
+## 関連
+- [Ubuntuインストール後、OSが認識されなくなったときにやったこと](/ja/posts/technical/2026-12-25_linux_boot_repair/)
 
 ---
 [^1]:これに関してはUbuntu 26.04を入れようとしていた時にうまくローディング画面から進まず、AIに相談して提案された設定を適用してそのままにしていたもの。なのでこの設定変更はいらなかった説あり。いつか調べる...つもり。
